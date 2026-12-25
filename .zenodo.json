@@ -1,0 +1,70 @@
+{
+  "title": "HyperCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for hyperium/hyper (v1.13.1), h2 (v0.4.21), and http (v1.6.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting the Hyperium Rust HTTP stack pinned read-only at official release tags <code>hyperium/hyper v1.13.1</code> (<code>16ac4b5f42b0933d95ae9782c635d5d4c7173afc</code>, <code>MIT</code>), <code>hyperium/h2 v0.4.21</code> (<code>d1a9b403a6fc180c47e720274ad8f819d5187716</code>, <code>MIT</code>), and <code>hyperium/http v1.6.0</code> (<code>91b02a18413b9fe27eab7c1978953abb6445be7d</code>, <code>MIT OR Apache-2.0</code>). Consuming verbatim vendored <code>ConstellationCore v1.5.0</code> across 6 pillars (<code>ByteSec</code>, <code>Protocol</code>, <code>MemLayout</code>, <code>WireJson</code>, <code>CertComb</code>, <code>PairwiseWitness</code>; 36 refs), <code>HyperCodeCert</code> formalizes twelve published historical advisories (<code>H01</code>–<code>H12</code>) spanning HTTP/1.1 framing smuggling &amp; parser initialization, HTTP/2 frame flood ceilings &amp; stream reclamation, and <code>http::HeaderMap</code> capacity &amp; linear drain ownership.</p><p>Across 51 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (50 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 119/119 Lake jobs), the campaign establishes <strong>136</strong> audited project-owned public theorems (<strong>114</strong> zero-axiom <code>[]</code>, <strong>22</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>254</strong> vendored canon theorems (<strong>390</strong> public theorems total), <strong>44</strong> anonymous headline restatements with <strong>57</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>12/12</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>156/156</strong> live <code>#![forbid(unsafe_code)]</code> Rust differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, 0 <code>unsafe</code>, 12/12 direct public crate APIs, <code>PASS_EXACT_PARITY</code>), and <strong>12/12</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>, <code>W3 r = 1.0</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.2969%</strong> (93 / 7,171 project-owned code LOC; 4-strata disjoint sum 93 + 909 + 2,446 + 3,723 = 7,171 LOC, excluding 4,109 LOC vendored canon; 5-strata repo total 11,280 LOC, informational full-repo ratio 0.8245%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, disproofs, negative controls, safe Rust parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the Hyperium (<code>hyper</code>, <code>h2</code>, <code>http</code>) maintainers or contributors, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "hyper",
+    "h2",
+    "http",
+    "HTTP/1.1",
+    "HTTP/2",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25470156",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25451905",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25631995",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/hyperium/hyper",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/hyperium/h2",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/hyperium/http",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

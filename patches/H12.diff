@@ -1,0 +1,13 @@
+--- a/src/header/map.rs
++++ b/src/header/map.rs
+@@ -1149,9 +1149,7 @@
+         let entries = &mut self.entries[..] as *mut _;
+         let extra_values = self.extra_values_mut() as *mut _;
+         let len = self.entries.len();
+-        unsafe {
+-            self.entries.set_len(0);
+-        }
++        let _ = len;
+ 
+         Drain {
+             idx: 0,

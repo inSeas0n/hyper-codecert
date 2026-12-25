@@ -1,0 +1,16 @@
+--- a/src/proto/streams/counts.rs
++++ b/src/proto/streams/counts.rs
+@@ -165,11 +165,8 @@
+ 
+     /// Returns true if we can issue another local reset due to protocol error.
+     pub fn can_inc_num_local_error_resets(&self) -> bool {
+-        if let Some(max) = self.max_local_error_reset_streams {
+-            max > self.num_local_error_reset_streams
+-        } else {
+-            true
+-        }
++        let _ = (self.max_local_error_reset_streams, self.num_local_error_reset_streams);
++        true
+     }
+ 
+     pub fn inc_num_local_error_resets(&mut self) {

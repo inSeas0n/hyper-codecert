@@ -1,0 +1,136 @@
+{
+  "schema_version": "hyper-verify-all-v1",
+  "project": "HyperCodeCert",
+  "upstream_crates": {
+    "hyper": {
+      "repo": "https://github.com/hyperium/hyper",
+      "tag": "v1.13.1",
+      "commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+      "license": "MIT"
+    },
+    "h2": {
+      "repo": "https://github.com/hyperium/h2",
+      "tag": "v0.4.21",
+      "commit": "d1a9b403a6fc180c47e720274ad8f819d5187716",
+      "license": "MIT"
+    },
+    "http": {
+      "repo": "https://github.com/hyperium/http",
+      "tag": "v1.6.0",
+      "commit": "91b02a18413b9fe27eab7c1978953abb6445be7d",
+      "license": "MIT OR Apache-2.0"
+    }
+  },
+  "ok": true,
+  "lean_tower": {
+    "ok": true,
+    "verify_axioms_rc": 0,
+    "challenge_rc": 0,
+    "audited_public_theorems": 136,
+    "zero_axiom_theorems": 114,
+    "propext_only_theorems": 22,
+    "disallowed_axioms": [],
+    "per_module_axioms": {
+      "HyperCodeCert.BugInjection": {
+        "zero": 0,
+        "propext": 1
+      },
+      "HyperCodeCert.BugInjection.Historical": {
+        "zero": 77,
+        "propext": 6
+      },
+      "HyperCodeCert.Proofs.Compositional": {
+        "zero": 1,
+        "propext": 4
+      },
+      "HyperCodeCert.Proofs.SlotAH1FramingSmuggling": {
+        "zero": 8,
+        "propext": 7
+      },
+      "HyperCodeCert.Proofs.SlotBH2FrameFloodReclaim": {
+        "zero": 12,
+        "propext": 1
+      },
+      "HyperCodeCert.Proofs.SlotCHttpHeaderMapSafety": {
+        "zero": 4,
+        "propext": 2
+      },
+      "HyperCodeCert.Spec.VectorSchema": {
+        "zero": 12,
+        "propext": 1
+      }
+    },
+    "challenge_examples": 44,
+    "challenge_pins": 57,
+    "comparator_exact_match": true,
+    "neg_controls_rejected": 12,
+    "neg_controls_total": 12,
+    "neg_controls_bad": [],
+    "golden_vectors_total": 156,
+    "golden_vectors_sha256": "51595d50b695a89779b7a6dd7a84e7234ded52f7fa0248ce34863e8ac84b95c9",
+    "golden_vectors_replay_exact": true
+  },
+  "dual_tcb": {
+    "ok": true,
+    "four_strata_project_owned": {
+      "stratum1_tier1_security_spec_loc": 93,
+      "stratum2_tier2_models_loc": 909,
+      "stratum3_disjoint_proofs_loc": 2446,
+      "stratum4_safe_host_code_loc": 3723,
+      "project_owned_total_loc": 7171,
+      "tier1_pct_project_owned": 1.2969,
+      "partition_sum_exact": true
+    },
+    "five_strata_repo_sum": {
+      "stratum5_vendored_canon_loc": 4109,
+      "five_strata_total_loc": 11280,
+      "tier1_pct_five_strata": 0.8245
+    },
+    "security_scans": {
+      "lean_holes_found": {},
+      "rust_unsafe_found": {},
+      "rust_missing_forbid_unsafe": [],
+      "python_forbidden_calls_found": {}
+    },
+    "self_test": {
+      "ok": true,
+      "total_checks": 13,
+      "passed_checks": 13,
+      "checks": {
+        "anti_goodhart_vendor_excluded": true,
+        "reject_unsafe_after_slash_star_string_literal": true,
+        "reject_rust_unsafe_after_quote_char_literal": true,
+        "reject_commented_out_forbid_unsafe": true,
+        "reject_rust_string_spoofed_forbid_unsafe": true,
+        "reject_rust_unsafe_async_and_extern_c": true,
+        "reject_lean_sorry_after_quote_char_literal": true,
+        "reject_lean_hole_after_primed_ident": true,
+        "reject_lean_hole_after_string_literal": true,
+        "reject_python_eval_after_string_literal": true,
+        "reject_silent_pass_mirage_rc0": true,
+        "reject_compile_error_spoofing_witness": true,
+        "reject_corrupt_patch_apply": true
+      }
+    }
+  },
+  "pins_and_exports": {
+    "ok": true,
+    "core_pin_ok": true,
+    "upstream_pin_ok": true,
+    "hf_rows": 12,
+    "patch_3way_sha_ok": true,
+    "harbor_seeds_count": 4,
+    "harbor_disjoint_ok": true,
+    "cve_reintro_passed": 12,
+    "cve_reintro_ok": true,
+    "live_audit_ok": true,
+    "rust_parity_ok": true,
+    "tcb_disk_parity_ok": true
+  },
+  "text_hygiene": {
+    "ok": true,
+    "crlf_files": [],
+    "host_path_leaks": [],
+    "forbidden_label_leaks": []
+  }
+}

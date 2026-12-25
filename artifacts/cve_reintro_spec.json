@@ -1,0 +1,386 @@
+{
+  "schema_version": "hyper-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/hyperium/hyper",
+  "upstream_tag": "v1.13.1",
+  "upstream_commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+  "companion_crates": {
+    "h2": {
+      "repo": "https://github.com/hyperium/h2",
+      "tag": "v0.4.21",
+      "commit": "d1a9b403a6fc180c47e720274ad8f819d5187716"
+    },
+    "http": {
+      "repo": "https://github.com/hyperium/http",
+      "tag": "v1.6.0",
+      "commit": "91b02a18413b9fe27eab7c1978953abb6445be7d"
+    }
+  },
+  "language": "rust",
+  "compiler": "rustc 1.100.1 / cargo --offline --locked (#![forbid(unsafe_code)] harness, direct hyper+h2+http crates)",
+  "patch_cwd": "third_party/hyper",
+  "verifier_cwd": ".",
+  "timeout_sec": 240,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "target",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "hyper",
+      "advisory_id": "CVE-2020-35863",
+      "ghsa_id": "GHSA-h3qr-rq2j-74w4",
+      "target_file": "src/proto/h1/role.rs",
+      "target_files": [
+        "src/proto/h1/role.rs"
+      ],
+      "description": "Revert HTTP/1.1 dual Transfer-Encoding + Content-Length stripping/keep-alive closure and bodyless-GET unknown-body length(0) guard in hyper/src/proto/h1/role.rs.",
+      "patch": "patches/H01.diff",
+      "patch_sha256": "0a8c1a634d503391a2b1040faca7d27d9313d8390eb5ffe0b931478cc08b053f",
+      "patch_cwd": "third_party/hyper",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H01_TE_CL_GET_SMUGGLING",
+      "expected_tokens": [
+        "WITNESS_H01_TE_CL_GET_SMUGGLING"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "hyper",
+      "advisory_id": "CVE-2021-21299",
+      "ghsa_id": "GHSA-6hfq-h8hq-87mf",
+      "target_file": "src/proto/h1/role.rs",
+      "target_files": [
+        "src/proto/h1/role.rs"
+      ],
+      "description": "Revert non-final chunked Transfer-Encoding reset (`else { is_te_chunked = false; }`) across multiple TE headers in hyper/src/proto/h1/role.rs.",
+      "patch": "patches/H02.diff",
+      "patch_sha256": "57432667561e98a4190b0afcc0129976888cc37c198cffcc5c0849b9c176f6e2",
+      "patch_cwd": "third_party/hyper",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED",
+      "expected_tokens": [
+        "WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "hyper",
+      "advisory_id": "CVE-2021-32714",
+      "ghsa_id": "GHSA-5h46-h7hh-c6x9",
+      "target_file": "src/proto/h1/decode.rs",
+      "target_files": [
+        "src/proto/h1/decode.rs"
+      ],
+      "description": "Revert checked u64 chunk-size hex accumulation (`checked_mul`/`checked_add`) to wrapping arithmetic in hyper/src/proto/h1/decode.rs.",
+      "patch": "patches/H03.diff",
+      "patch_sha256": "a7edb0c656bde08232edfa890bdb2d54aa8be4be18fbd6bc6b4b4a18db2b552f",
+      "patch_cwd": "third_party/hyper",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "hyper",
+      "advisory_id": "CVE-2021-32715",
+      "ghsa_id": "GHSA-f3pg-qwvg-p99c",
+      "target_file": "src/headers.rs",
+      "target_files": [
+        "src/headers.rs"
+      ],
+      "description": "Revert strict RFC 9110 DIGIT-only Content-Length parser `from_digits` to `u64::from_str` accepting leading `+` in hyper/src/headers.rs.",
+      "patch": "patches/H04.diff",
+      "patch_sha256": "f3e74b5b6260ffb5f3fc884d559d2ef846e5c5fa642d85a573ddc7ce51f0b732",
+      "patch_cwd": "third_party/hyper",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX",
+      "expected_tokens": [
+        "WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "http",
+      "advisory_id": "CVE-2017-18587",
+      "ghsa_id": "GHSA-q89x-f52w-6hj2",
+      "target_file": "src/header/value.rs",
+      "target_files": [
+        "src/header/value.rs"
+      ],
+      "description": "Revert CR/LF rejection in `HeaderValue` byte validators (`is_valid_ascii`, `is_valid_ascii_or_opaque_byte`) permitting HTTP header splitting in http/src/header/value.rs.",
+      "patch": "patches/H05.diff",
+      "patch_sha256": "70eca1ac39c842a184f18d6c2d2154f10b5d4678213f23446c956c49cc112033",
+      "patch_cwd": "third_party/http",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H05.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H05_HEADER_CRLF_SPLITTING",
+      "expected_tokens": [
+        "WITNESS_H05_HEADER_CRLF_SPLITTING"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "hyper",
+      "advisory_id": "GHSA-f67m-9j94-qv9j",
+      "ghsa_id": "GHSA-f67m-9j94-qv9j",
+      "target_file": "src/proto/h1/role.rs",
+      "target_files": [
+        "src/proto/h1/role.rs"
+      ],
+      "description": "Revert 64 KiB header-name length bound check in `MaybeUninit<HeaderIndices>` initializer `record_header_indices` in hyper/src/proto/h1/role.rs.",
+      "patch": "patches/H06.diff",
+      "patch_sha256": "76dc5f49f95882ef8d959132cfe9ef3331d2586bb9dae8741b7c432724b7db57",
+      "patch_cwd": "third_party/hyper",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H06.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT",
+      "expected_tokens": [
+        "WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "h2",
+      "advisory_id": "GHSA-q83h-524g-xf6h",
+      "ghsa_id": "GHSA-q83h-524g-xf6h",
+      "target_file": "src/proto/streams/counts.rs",
+      "target_files": [
+        "src/proto/streams/counts.rs"
+      ],
+      "description": "Revert `MAX_RECV_EMPTY_DATA_FRAMES` empty non-final DATA frame flood limit in h2/src/proto/streams/counts.rs.",
+      "patch": "patches/H07.diff",
+      "patch_sha256": "59861f58ec45b3fa9894afed4f84cb425d56c4ed8b1e444448eeb11bf8f88f64",
+      "patch_cwd": "third_party/h2",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H07.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H07_H2_EMPTY_DATA_FLOOD",
+      "expected_tokens": [
+        "WITNESS_H07_H2_EMPTY_DATA_FLOOD"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "h2",
+      "advisory_id": "GHSA-q6cp-qfwq-4gcv",
+      "ghsa_id": "GHSA-q6cp-qfwq-4gcv",
+      "target_file": "src/codec/framed_read.rs",
+      "target_files": [
+        "src/codec/framed_read.rs"
+      ],
+      "description": "Revert `max_continuation_frames` CONTINUATION header-block flood ceiling in h2/src/codec/framed_read.rs.",
+      "patch": "patches/H08.diff",
+      "patch_sha256": "eb6911592019d9a071d15a0817f635f26c773ec7428584107d340c85f95b0559",
+      "patch_cwd": "third_party/h2",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H08.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H08_H2_CONTINUATION_FLOOD",
+      "expected_tokens": [
+        "WITNESS_H08_H2_CONTINUATION_FLOOD"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "h2",
+      "advisory_id": "GHSA-8r5v-vm4m-4g25",
+      "ghsa_id": "GHSA-8r5v-vm4m-4g25",
+      "target_file": "src/proto/streams/counts.rs",
+      "target_files": [
+        "src/proto/streams/counts.rs"
+      ],
+      "description": "Revert `can_inc_num_local_error_resets` local protocol-error RST_STREAM budget enforcement in h2/src/proto/streams/counts.rs.",
+      "patch": "patches/H09.diff",
+      "patch_sha256": "076ff9dec8b719c23041ecf3d103cd3f2eb16399091c03e86752093e01d72d87",
+      "patch_cwd": "third_party/h2",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H09.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD",
+      "expected_tokens": [
+        "WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "h2",
+      "advisory_id": "CVE-2023-26964",
+      "ghsa_id": "GHSA-f8vr-r385-rh5r",
+      "target_file": "src/proto/streams/recv.rs",
+      "target_files": [
+        "src/proto/streams/recv.rs"
+      ],
+      "description": "Revert `can_inc_num_remote_reset_streams` pending-accept RST_STREAM cap preventing unbounded stream-state memory accumulation in h2/src/proto/streams/recv.rs.",
+      "patch": "patches/H10.diff",
+      "patch_sha256": "5d0063cebfe7ef9ffd10a41f4b31fc8e4297b83885979e135ee70a7a5bdba9b0",
+      "patch_cwd": "third_party/h2",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H10.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H10_H2_PENDING_RESET_RECLAMATION",
+      "expected_tokens": [
+        "WITNESS_H10_H2_PENDING_RESET_RECLAMATION"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "http",
+      "advisory_id": "CVE-2020-25574",
+      "ghsa_id": "GHSA-x7vr-c387-8w57",
+      "target_file": "src/header/map.rs",
+      "target_files": [
+        "src/header/map.rs"
+      ],
+      "description": "Revert `raw_cap > MAX_SIZE` (`32768`) ceiling in `HeaderMap::try_with_capacity` and `HeaderMap::try_reserve` in http/src/header/map.rs.",
+      "patch": "patches/H11.diff",
+      "patch_sha256": "356c82ee0ffebf20fac42ffba0a4ef6b82cafebef0dafc176c84f4dddc551285",
+      "patch_cwd": "third_party/http",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H11.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW",
+      "expected_tokens": [
+        "WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "crate": "http",
+      "advisory_id": "CVE-2019-25009",
+      "ghsa_id": "GHSA-6rhx-hqxm-8p36",
+      "target_file": "src/header/map.rs",
+      "target_files": [
+        "src/header/map.rs"
+      ],
+      "description": "Revert upfront `self.entries.set_len(0)` linear-ownership zeroing in `HeaderMap::drain` in http/src/header/map.rs.",
+      "patch": "patches/H12.diff",
+      "patch_sha256": "edc36256e5e4e1683c8bd501e42d3d0769d4b0f05f268ac904a7425baae1c0a4",
+      "patch_cwd": "third_party/http",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "HyperCodeCert.BugInjection.Historical.H12.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE",
+      "expected_tokens": [
+        "WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE"
+      ]
+    }
+  ]
+}

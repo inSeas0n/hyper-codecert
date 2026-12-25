@@ -1,0 +1,317 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "tier1_transitive_import_closure_files": [
+    "lean/HyperCodeCert/Spec/SecuritySpec.lean"
+  ],
+  "tier1_transitive_import_closure_loc": 93,
+  "ok": true,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 93,
+    "stratum2_tier2_models_loc": 909,
+    "stratum3_disjoint_proofs_loc": 2446,
+    "stratum4_safe_host_code_loc": 3723,
+    "project_owned_total_loc": 7171,
+    "tier1_pct_project_owned": 1.2969,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 4109,
+    "five_strata_total_loc": 11280,
+    "tier1_pct_five_strata": 0.8245
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "rust_unsafe_found": {},
+    "rust_missing_forbid_unsafe": [],
+    "python_forbidden_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 4,
+    "stratum3_disjoint_proofs": 45,
+    "stratum4_safe_host_code": 11,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/HyperCodeCert/Spec/SecuritySpec.lean",
+        "loc": 93
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/HyperCodeCert/Spec/SlotAH1FramingSmuggling.lean",
+        "loc": 127
+      },
+      {
+        "path": "lean/HyperCodeCert/Spec/SlotBH2FrameFloodReclaim.lean",
+        "loc": 233
+      },
+      {
+        "path": "lean/HyperCodeCert/Spec/SlotCHttpHeaderMapSafety.lean",
+        "loc": 132
+      },
+      {
+        "path": "lean/HyperCodeCert/Spec/VectorSchema.lean",
+        "loc": 417
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 195
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/All.lean",
+        "loc": 82
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H01/Disproof.lean",
+        "loc": 22
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H01/NonVacuity.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H01/Witness.lean",
+        "loc": 32
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H02/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H02/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H02/Witness.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H03/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H03/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H03/Witness.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H04/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H04/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H04/Witness.lean",
+        "loc": 19
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H05/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H05/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H05/Witness.lean",
+        "loc": 24
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H06/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H06/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H06/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H07/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H07/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H07/Witness.lean",
+        "loc": 31
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H08/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H08/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H08/Witness.lean",
+        "loc": 25
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H09/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H09/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H09/Witness.lean",
+        "loc": 25
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H10/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H10/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H10/Witness.lean",
+        "loc": 34
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H11/Disproof.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H11/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H11/Witness.lean",
+        "loc": 18
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H12/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H12/NonVacuity.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/HyperCodeCert/BugInjection/Historical/H12/Witness.lean",
+        "loc": 44
+      },
+      {
+        "path": "lean/HyperCodeCert/Proofs/Compositional.lean",
+        "loc": 114
+      },
+      {
+        "path": "lean/HyperCodeCert/Proofs/SlotAH1FramingSmuggling.lean",
+        "loc": 611
+      },
+      {
+        "path": "lean/HyperCodeCert/Proofs/SlotBH2FrameFloodReclaim.lean",
+        "loc": 217
+      },
+      {
+        "path": "lean/HyperCodeCert/Proofs/SlotCHttpHeaderMapSafety.lean",
+        "loc": 345
+      },
+      {
+        "path": "lean/HyperCodeCert.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 273
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "harness/build.rs",
+        "loc": 16
+      },
+      {
+        "path": "harness/src/lib.rs",
+        "loc": 629
+      },
+      {
+        "path": "harness/tests/bug_injection_witnesses.rs",
+        "loc": 257
+      },
+      {
+        "path": "harness/tests/golden_vectors_parity.rs",
+        "loc": 305
+      },
+      {
+        "path": "scripts/audit_live_hyper.py",
+        "loc": 240
+      },
+      {
+        "path": "scripts/build_comparator.py",
+        "loc": 100
+      },
+      {
+        "path": "scripts/emit_exports.py",
+        "loc": 482
+      },
+      {
+        "path": "scripts/run_cve_reintro.py",
+        "loc": 226
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 497
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 467
+      },
+      {
+        "path": "tests/test_hyper_codecert.py",
+        "loc": 504
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 4109
+      }
+    ]
+  },
+  "self_test": {
+    "ok": true,
+    "total_checks": 13,
+    "passed_checks": 13,
+    "checks": {
+      "anti_goodhart_vendor_excluded": true,
+      "reject_unsafe_after_slash_star_string_literal": true,
+      "reject_rust_unsafe_after_quote_char_literal": true,
+      "reject_commented_out_forbid_unsafe": true,
+      "reject_rust_string_spoofed_forbid_unsafe": true,
+      "reject_rust_unsafe_async_and_extern_c": true,
+      "reject_lean_sorry_after_quote_char_literal": true,
+      "reject_lean_hole_after_primed_ident": true,
+      "reject_lean_hole_after_string_literal": true,
+      "reject_python_eval_after_string_literal": true,
+      "reject_silent_pass_mirage_rc0": true,
+      "reject_compile_error_spoofing_witness": true,
+      "reject_corrupt_patch_apply": true
+    }
+  }
+}

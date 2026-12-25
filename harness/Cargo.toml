@@ -1,0 +1,19 @@
+[package]
+name = "hyper-codecert-harness"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+hyper = { path = "../third_party/hyper", features = ["full"] }
+h2 = { path = "../third_party/h2" }
+http = { path = "../third_party/http" }
+http-body-util = "0.1"
+bytes = "1"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "io-util", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[patch.crates-io]
+http = { path = "../third_party/http" }
+h2 = { path = "../third_party/h2" }

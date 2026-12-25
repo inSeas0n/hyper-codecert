@@ -1,0 +1,45 @@
+--- a/src/proto/h1/role.rs
++++ b/src/proto/h1/role.rs
+@@ -282,9 +282,7 @@
+                         return Err(Parse::transfer_encoding_unexpected());
+                     }
+                     is_te = true;
+-                    if is_cl && con_len.take().is_some() {
+-                        headers.remove(header::CONTENT_LENGTH);
+-                    }
++                    let _ = (&is_cl, &con_len);
+                     if headers::is_chunked_(&value) {
+                         is_te_chunked = true;
+                         decoder = DecodedLength::CHUNKED;
+@@ -356,9 +354,7 @@
+             return Err(Parse::transfer_encoding_invalid());
+         }
+ 
+-        if is_te && is_cl {
+-            keep_alive = false;
+-        }
++        let _ = (is_te, is_cl);
+ 
+         let mut extensions = http::Extensions::default();
+ 
+@@ -1437,15 +1433,11 @@
+                     // So instead of sending a "chunked" body with a 0-chunk,
+                     // assume no body here. If you *must* send a body,
+                     // set the headers explicitly.
+-                    match head.subject.0 {
+-                        Method::GET | Method::HEAD | Method::CONNECT => Some(Encoder::length(0)),
+-                        _ => {
+-                            te.insert(HeaderValue::from_static("chunked"));
+-                            // A valid Content-Length would have taken precedence above.
+-                            // Remove any invalid values now that we're using chunked.
+-                            should_remove_con_len = true;
+-                            Some(Encoder::chunked())
+-                        }
++                    {
++                        let _ = &head.subject.0;
++                        te.insert(HeaderValue::from_static("chunked"));
++                        should_remove_con_len = true;
++                        Some(Encoder::chunked())
+                     }
+                 } else {
+                     None

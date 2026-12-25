@@ -1,0 +1,11 @@
+--- a/src/proto/h1/role.rs
++++ b/src/proto/h1/role.rs
+@@ -288,8 +288,6 @@
+                     if headers::is_chunked_(&value) {
+                         is_te_chunked = true;
+                         decoder = DecodedLength::CHUNKED;
+-                    } else {
+-                        is_te_chunked = false;
+                     }
+                 }
+                 header::CONTENT_LENGTH => {

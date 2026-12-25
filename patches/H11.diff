@@ -1,0 +1,24 @@
+--- a/src/header/map.rs
++++ b/src/header/map.rs
+@@ -623,9 +623,7 @@
+                 Some(c) => c,
+                 None => return Err(MaxSizeReached { _priv: () }),
+             };
+-            if raw_cap > MAX_SIZE {
+-                return Err(MaxSizeReached { _priv: () });
+-            }
++            let _ = MAX_SIZE;
+             debug_assert!(raw_cap > 0);
+ 
+             Ok(HeaderMap {
+@@ -826,9 +824,7 @@
+             let raw_cap = raw_cap
+                 .checked_next_power_of_two()
+                 .ok_or_else(MaxSizeReached::new)?;
+-            if raw_cap > MAX_SIZE {
+-                return Err(MaxSizeReached::new());
+-            }
++            let _ = MAX_SIZE;
+ 
+             if self.entries.is_empty() {
+                 self.indices = vec![Pos::none(); raw_cap].into_boxed_slice();

@@ -1,0 +1,107 @@
+{
+  "schema_version": "hyper-upstream-pin-v1",
+  "upstream_repo": "https://github.com/hyperium/hyper",
+  "upstream_tag": "v1.13.1",
+  "upstream_commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+  "license": "MIT AND (MIT OR Apache-2.0)",
+  "lf_canonical": true,
+  "crates": {
+    "hyper": {
+      "upstream_repo": "https://github.com/hyperium/hyper",
+      "upstream_tag": "v1.13.1",
+      "upstream_commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+      "license": "MIT",
+      "local_checkout": "third_party/hyper",
+      "file_sha256": {
+        "Cargo.toml": "0fb9747e8ceb34ea4dd0b1fa82e207d95f8345d9f01b770ecde032f082984371",
+        "src/headers.rs": "c8acc76bb2a2aac07896df1e356d84b7c1d9d718594cf950277b3b5ffbe98fae",
+        "src/body/length.rs": "c1fbd673dc321700baa33aa43044743c67d0e7c7e3e2f77efb77186ee02822f0",
+        "src/proto/h1/role.rs": "b24621054b218cdb3e98cc984369038433ea950623b43f66ead54cc468e93ad6",
+        "src/proto/h1/decode.rs": "98b980d832cf52216a4d04d98842d6aa4938d1dd93882f919bf4e92ca6ff9eea",
+        "src/proto/h1/encode.rs": "594cbba3fb57f41753a5b2b34f988869da76913e8eb187b53d49a1f22cfc0944",
+        "src/error.rs": "07a2ac7fd3a4d7d5af9903382be6c0c7fbb868c1519968e5a469572b39268823"
+      }
+    },
+    "h2": {
+      "upstream_repo": "https://github.com/hyperium/h2",
+      "upstream_tag": "v0.4.21",
+      "upstream_commit": "d1a9b403a6fc180c47e720274ad8f819d5187716",
+      "license": "MIT",
+      "local_checkout": "third_party/h2",
+      "file_sha256": {
+        "Cargo.toml": "7026727050c154b502feb96212c9b875d4ca63eba3ad95eeba1f42a748ae7879",
+        "src/proto/mod.rs": "6ae6ab2b1ed5f6f9ced38b1fcbeb521f8354ab68dd5313e6d6155fed0c228343",
+        "src/proto/streams/counts.rs": "79f654458e726c9c10d5c250dd82b9694c25530b5bbaa6f04b5e5f664d287811",
+        "src/proto/streams/recv.rs": "13dd31e1045b132797c2f84dddce15fbeb296ab3e6758f61670bd3b7866c59ce",
+        "src/proto/streams/streams.rs": "4e81aee915de1c451410490370f65736be5b7a17c97a10fd499f4e7a9fed23fd",
+        "src/proto/streams/flow_control.rs": "a8b3c5cd24b1f83770576ba21d5fcd555f144afd88f246f7d5dbe9e39563c74a",
+        "src/codec/framed_read.rs": "6f09e296e4ab39e5710dd418ac18baccf4f0a83c5e70197a94883f0ceccd2c08",
+        "src/frame/head.rs": "4073eb70a8ed9ec0ca460e18fb470fca1dbe6900c1ac08d66397ab4d75414e4c",
+        "src/frame/headers.rs": "734e2b8cc2ca36fc0efadabeaf41208cd70ccca3aab428cfb22714bf9cdd42c3"
+      }
+    },
+    "http": {
+      "upstream_repo": "https://github.com/hyperium/http",
+      "upstream_tag": "v1.6.0",
+      "upstream_commit": "91b02a18413b9fe27eab7c1978953abb6445be7d",
+      "license": "MIT OR Apache-2.0",
+      "local_checkout": "third_party/http",
+      "file_sha256": {
+        "Cargo.toml": "71fe8486fcfd90cec70152f207f833b25c876567f5a6b941f33a87eab2cebcd1",
+        "src/header/value.rs": "1b2b30848214a6a4209f57354def9e18beba40994163be33209b9629d4d30246",
+        "src/header/map.rs": "010da1a0e1dddbd98bdc9aca854e71155c6948c31054b997d475331fa8757654",
+        "src/header/name.rs": "be50f8f6e73324460aaf065e2fdf2d375f998c371f4fdb7c84fb3136f26e7e1a",
+        "src/uri/authority.rs": "a958434472263ba212ae4f517876d6eb36ba931e0c3c703ab2d0bc98f04881f9",
+        "src/status.rs": "d01b4288900f9418325328f76f96cc2b1d73c008d1cad31bcd827153e46d4754"
+      }
+    }
+  },
+  "files": [
+    "h2/Cargo.toml",
+    "h2/src/codec/framed_read.rs",
+    "h2/src/frame/head.rs",
+    "h2/src/frame/headers.rs",
+    "h2/src/proto/mod.rs",
+    "h2/src/proto/streams/counts.rs",
+    "h2/src/proto/streams/flow_control.rs",
+    "h2/src/proto/streams/recv.rs",
+    "h2/src/proto/streams/streams.rs",
+    "http/Cargo.toml",
+    "http/src/header/map.rs",
+    "http/src/header/name.rs",
+    "http/src/header/value.rs",
+    "http/src/status.rs",
+    "http/src/uri/authority.rs",
+    "hyper/Cargo.toml",
+    "hyper/src/body/length.rs",
+    "hyper/src/error.rs",
+    "hyper/src/headers.rs",
+    "hyper/src/proto/h1/decode.rs",
+    "hyper/src/proto/h1/encode.rs",
+    "hyper/src/proto/h1/role.rs"
+  ],
+  "file_sha256": {
+    "h2/Cargo.toml": "7026727050c154b502feb96212c9b875d4ca63eba3ad95eeba1f42a748ae7879",
+    "h2/src/codec/framed_read.rs": "6f09e296e4ab39e5710dd418ac18baccf4f0a83c5e70197a94883f0ceccd2c08",
+    "h2/src/frame/head.rs": "4073eb70a8ed9ec0ca460e18fb470fca1dbe6900c1ac08d66397ab4d75414e4c",
+    "h2/src/frame/headers.rs": "734e2b8cc2ca36fc0efadabeaf41208cd70ccca3aab428cfb22714bf9cdd42c3",
+    "h2/src/proto/mod.rs": "6ae6ab2b1ed5f6f9ced38b1fcbeb521f8354ab68dd5313e6d6155fed0c228343",
+    "h2/src/proto/streams/counts.rs": "79f654458e726c9c10d5c250dd82b9694c25530b5bbaa6f04b5e5f664d287811",
+    "h2/src/proto/streams/flow_control.rs": "a8b3c5cd24b1f83770576ba21d5fcd555f144afd88f246f7d5dbe9e39563c74a",
+    "h2/src/proto/streams/recv.rs": "13dd31e1045b132797c2f84dddce15fbeb296ab3e6758f61670bd3b7866c59ce",
+    "h2/src/proto/streams/streams.rs": "4e81aee915de1c451410490370f65736be5b7a17c97a10fd499f4e7a9fed23fd",
+    "http/Cargo.toml": "71fe8486fcfd90cec70152f207f833b25c876567f5a6b941f33a87eab2cebcd1",
+    "http/src/header/map.rs": "010da1a0e1dddbd98bdc9aca854e71155c6948c31054b997d475331fa8757654",
+    "http/src/header/name.rs": "be50f8f6e73324460aaf065e2fdf2d375f998c371f4fdb7c84fb3136f26e7e1a",
+    "http/src/header/value.rs": "1b2b30848214a6a4209f57354def9e18beba40994163be33209b9629d4d30246",
+    "http/src/status.rs": "d01b4288900f9418325328f76f96cc2b1d73c008d1cad31bcd827153e46d4754",
+    "http/src/uri/authority.rs": "a958434472263ba212ae4f517876d6eb36ba931e0c3c703ab2d0bc98f04881f9",
+    "hyper/Cargo.toml": "0fb9747e8ceb34ea4dd0b1fa82e207d95f8345d9f01b770ecde032f082984371",
+    "hyper/src/body/length.rs": "c1fbd673dc321700baa33aa43044743c67d0e7c7e3e2f77efb77186ee02822f0",
+    "hyper/src/error.rs": "07a2ac7fd3a4d7d5af9903382be6c0c7fbb868c1519968e5a469572b39268823",
+    "hyper/src/headers.rs": "c8acc76bb2a2aac07896df1e356d84b7c1d9d718594cf950277b3b5ffbe98fae",
+    "hyper/src/proto/h1/decode.rs": "98b980d832cf52216a4d04d98842d6aa4938d1dd93882f919bf4e92ca6ff9eea",
+    "hyper/src/proto/h1/encode.rs": "594cbba3fb57f41753a5b2b34f988869da76913e8eb187b53d49a1f22cfc0944",
+    "hyper/src/proto/h1/role.rs": "b24621054b218cdb3e98cc984369038433ea950623b43f66ead54cc468e93ad6"
+  }
+}

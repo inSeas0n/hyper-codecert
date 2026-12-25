@@ -1,0 +1,20 @@
+--- a/src/header/value.rs
++++ b/src/header/value.rs
+@@ -541,7 +541,7 @@
+ }
+ 
+ const fn is_valid_ascii(b: u8) -> bool {
+-    b >= 32 && b < 127 || b == b'\t'
++    b >= 32 && b < 127 || b == b'\t' || b == b'\r' || b == b'\n'
+ }
+ 
+ // This validator is only for byte-oriented constructors. HTTP field values
+@@ -549,7 +549,7 @@
+ // `HeaderValue::to_str`.
+ #[inline]
+ fn is_valid_ascii_or_opaque_byte(b: u8) -> bool {
+-    b >= 32 && b != 127 || b == b'\t'
++    b >= 32 && b != 127 || b == b'\t' || b == b'\r' || b == b'\n'
+ }
+ 
+ impl fmt::Debug for InvalidHeaderValue {

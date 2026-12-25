@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use HyperCodeCert or its BugInjection disproof and safe Rust parity suite, please cite it as below."
+type: software
+title: "HyperCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for hyperium/hyper (v1.13.1), h2 (v0.4.21), and http (v1.6.0)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/hyper-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "hyper"
+  - "h2"
+  - "http"
+  - "HTTP/1.1"
+  - "HTTP/2"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting the Hyperium Rust HTTP stack pinned
+  read-only at release tags hyperium/hyper v1.13.1 (16ac4b5f42b0933d95ae9782c635d5d4c7173afc, MIT),
+  hyperium/h2 v0.4.21 (d1a9b403a6fc180c47e720274ad8f819d5187716, MIT), and hyperium/http v1.6.0
+  (91b02a18413b9fe27eab7c1978953abb6445be7d, MIT OR Apache-2.0) across twelve published historical
+  CVEs/GHSAs (H01-H12). Consumes verbatim vendored ConstellationCore v1.5.0 across 6 pillars
+  (ByteSec, Protocol, MemLayout, WireJson, CertComb, PairwiseWitness; 36 refs), proving 136
+  audited project-owned public theorems (114 zero-axiom [], 22 [propext], 0 Classical.choice,
+  0 Quot.sound) plus 254 vendored canon theorems (390 public theorems total), 44 anonymous
+  Challenge.lean mirrors with 57 #guard_msgs axiom pins replayed across 5/5 independent Lean 4
+  kernels, 12/12 lowercase failing negative controls, 156/156 live #![forbid(unsafe_code)] Rust
+  differential parity vectors (r = 1.0, max_abs_drift = 0.0, 0 unsafe, 12/12 direct public crate
+  APIs, PASS_EXACT_PARITY), 12/12 isolated TempDir CVE-reintroduction kills (live_repo_unchanged
+  = true, W3 r = 1.0), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.2969%
+  (93 / 7,171 project-owned LOC; 0.8245% across 11,280 full-repo LOC including 4,109 LOC vendored
+  canon). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon
+  (XHigh); not affiliated with, endorsed by, or sponsored by the Hyperium maintainers or
+  contributors, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

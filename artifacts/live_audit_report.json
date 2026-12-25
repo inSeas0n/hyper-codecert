@@ -1,0 +1,102 @@
+{
+  "schema_version": "hyper-live-audit-v1",
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "disclosure_classification": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "unpatched_defect_count": 0,
+  "ghsa_patched_verified": true,
+  "upstream_pins_checked": 22,
+  "upstream_pin_mismatches": [],
+  "surface_checks_passed": 12,
+  "surface_checks_total": 12,
+  "cve_reintro_verified": true,
+  "cve_reintro_passed": 12,
+  "cve_reintro_total": 12,
+  "checks": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2020-35863",
+      "file": "third_party/hyper/src/proto/h1/role.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2021-21299",
+      "file": "third_party/hyper/src/proto/h1/role.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2021-32714",
+      "file": "third_party/hyper/src/proto/h1/decode.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2021-32715",
+      "file": "third_party/hyper/src/headers.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2017-18587",
+      "file": "third_party/http/src/header/value.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "GHSA-f67m-9j94-qv9j",
+      "file": "third_party/hyper/src/proto/h1/role.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "GHSA-q83h-524g-xf6h",
+      "file": "third_party/h2/src/proto/streams/counts.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "GHSA-q6cp-qfwq-4gcv",
+      "file": "third_party/h2/src/codec/framed_read.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "GHSA-8r5v-vm4m-4g25",
+      "file": "third_party/h2/src/proto/streams/counts.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2023-26964",
+      "file": "third_party/h2/src/proto/streams/recv.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2020-25574",
+      "file": "third_party/http/src/header/map.rs",
+      "passed": true,
+      "missing_tokens": []
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2019-25009",
+      "file": "third_party/http/src/header/map.rs",
+      "passed": true,
+      "missing_tokens": []
+    }
+  ]
+}

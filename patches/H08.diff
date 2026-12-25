@@ -1,0 +1,23 @@
+--- a/src/codec/framed_read.rs
++++ b/src/codec/framed_read.rs
+@@ -343,18 +343,8 @@
+                 partial.continuation_frames_count = 0;
+             } else {
+                 let cnt = partial.continuation_frames_count + 1;
+-                if cnt > decoder.max_continuation_frames {
+-                    tracing::debug!(
+-                        "too_many_continuations, max = {}",
+-                        decoder.max_continuation_frames
+-                    );
+-                    return Err(Error::library_go_away_data(
+-                        Reason::ENHANCE_YOUR_CALM,
+-                        "too_many_continuations",
+-                    ));
+-                } else {
+-                    partial.continuation_frames_count = cnt;
+-                }
++                let _ = decoder.max_continuation_frames;
++                partial.continuation_frames_count = cnt;
+             }
+ 
+             // Extend the buf

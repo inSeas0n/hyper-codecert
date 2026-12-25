@@ -1,0 +1,89 @@
+{
+  "schema_version": "codecert-bench-seeds-v1",
+  "project": "HyperCodeCert",
+  "upstream_repo": "https://github.com/hyperium/hyper",
+  "upstream_tag": "v1.13.1",
+  "upstream_commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+  "core_cve_overlap_count": 0,
+  "core_file_overlap_count": 0,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-rust-s1-h2-flow-control-window-overflow",
+      "slot": "S1",
+      "advisory_id": "HYPER-HARDENING-H2-FLOW-WINDOW",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/hyperium/h2",
+      "upstream_tag": "v0.4.21",
+      "upstream_commit": "d1a9b403a6fc180c47e720274ad8f819d5187716",
+      "language": "rust",
+      "target_files": [
+        "h2/src/proto/streams/flow_control.rs"
+      ],
+      "target_symbols": [
+        "inc_window",
+        "decrease_by",
+        "add",
+        "MAX_WINDOW_SIZE"
+      ],
+      "summary": "Verify checked signed i32 flow-control window accounting rejecting WINDOW_UPDATE increments exceeding MAX_WINDOW_SIZE (2^31 - 1) with FLOW_CONTROL_ERROR (RFC 9113 Sec 6.9.1)."
+    },
+    {
+      "seed_id": "seed-rust-s2-h2-header-list-abuse-cap",
+      "slot": "S2",
+      "advisory_id": "HYPER-HARDENING-H2-HPACK-ABUSE",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/hyperium/h2",
+      "upstream_tag": "v0.4.21",
+      "upstream_commit": "d1a9b403a6fc180c47e720274ad8f819d5187716",
+      "language": "rust",
+      "target_files": [
+        "h2/src/frame/headers.rs"
+      ],
+      "target_symbols": [
+        "load_hpack",
+        "MAX_HEADER_LIST_ABUSE_MULTIPLIER",
+        "HeaderListWayTooLarge"
+      ],
+      "summary": "Verify HPACK decoded header-list abuse ceiling (`max_header_list_size * MAX_HEADER_LIST_ABUSE_MULTIPLIER`) terminating oversized header blocks with GOAWAY(ENHANCE_YOUR_CALM)."
+    },
+    {
+      "seed_id": "seed-rust-s3-http-uri-authority-brackets",
+      "slot": "S3",
+      "advisory_id": "HYPER-HARDENING-HTTP-URI-AUTHORITY",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/hyperium/http",
+      "upstream_tag": "v1.6.0",
+      "upstream_commit": "91b02a18413b9fe27eab7c1978953abb6445be7d",
+      "language": "rust",
+      "target_files": [
+        "http/src/uri/authority.rs"
+      ],
+      "target_symbols": [
+        "parse",
+        "validate_authority_bytes",
+        "MismatchedBrackets",
+        "EmptyAfterAt"
+      ],
+      "summary": "Verify RFC 3986 URI authority parser rejecting mismatched IPv6 brackets, empty host after '@', invalid percent-encoding, and duplicate colons preventing SSRF host confusion."
+    },
+    {
+      "seed_id": "seed-rust-s4-hyper-trailer-forbidden-fields",
+      "slot": "S4",
+      "advisory_id": "HYPER-HARDENING-H1-TRAILER-FILTER",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/hyperium/hyper",
+      "upstream_tag": "v1.13.1",
+      "upstream_commit": "16ac4b5f42b0933d95ae9782c635d5d4c7173afc",
+      "language": "rust",
+      "target_files": [
+        "hyper/src/proto/h1/encode.rs"
+      ],
+      "target_symbols": [
+        "encode_trailers",
+        "is_valid_trailer_field"
+      ],
+      "summary": "Verify HTTP/1.1 chunked trailer serializer strips forbidden framing/auth/routing headers (`Transfer-Encoding`, `Content-Length`, `Host`, `Authorization`, `Set-Cookie`, `Cache-Control`) per RFC 9110 Sec 6.5.1."
+    }
+  ]
+}

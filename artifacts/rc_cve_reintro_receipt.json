@@ -1,0 +1,187 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H01_TE_CL_GET_SMUGGLING",
+        "WITNESS_H01_TE_CL_GET_SMUGGLING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H01_TE_CL_GET_SMUGGLING', 'WITNESS_H01_TE_CL_GET_SMUGGLING']"
+    },
+    {
+      "case_id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED",
+        "WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED', 'WITNESS_H02_MULTI_TE_NONFINAL_CHUNKED']"
+    },
+    {
+      "case_id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW",
+        "WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW', 'WITNESS_H03_CHUNK_SIZE_U64_OVERFLOW']"
+    },
+    {
+      "case_id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX",
+        "WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX', 'WITNESS_H04_CONTENT_LENGTH_PLUS_PREFIX']"
+    },
+    {
+      "case_id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H05_HEADER_CRLF_SPLITTING",
+        "WITNESS_H05_HEADER_CRLF_SPLITTING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H05_HEADER_CRLF_SPLITTING', 'WITNESS_H05_HEADER_CRLF_SPLITTING']"
+    },
+    {
+      "case_id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT",
+        "WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT', 'WITNESS_H06_H1_PARSER_HEADER_BOUNDS_INIT']"
+    },
+    {
+      "case_id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H07_H2_EMPTY_DATA_FLOOD",
+        "WITNESS_H07_H2_EMPTY_DATA_FLOOD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H07_H2_EMPTY_DATA_FLOOD', 'WITNESS_H07_H2_EMPTY_DATA_FLOOD']"
+    },
+    {
+      "case_id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H08_H2_CONTINUATION_FLOOD",
+        "WITNESS_H08_H2_CONTINUATION_FLOOD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H08_H2_CONTINUATION_FLOOD', 'WITNESS_H08_H2_CONTINUATION_FLOOD']"
+    },
+    {
+      "case_id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD",
+        "WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD', 'WITNESS_H09_H2_LOCAL_ERROR_RESET_FLOOD']"
+    },
+    {
+      "case_id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H10_H2_PENDING_RESET_RECLAMATION",
+        "WITNESS_H10_H2_PENDING_RESET_RECLAMATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H10_H2_PENDING_RESET_RECLAMATION', 'WITNESS_H10_H2_PENDING_RESET_RECLAMATION']"
+    },
+    {
+      "case_id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW",
+        "WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW', 'WITNESS_H11_HEADERMAP_RESERVE_OVERFLOW']"
+    },
+    {
+      "case_id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE",
+        "WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE', 'WITNESS_H12_HEADERMAP_DRAIN_DOUBLE_FREE']"
+    }
+  ],
+  "generated_utc": "2026-12-25T17:43:58Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

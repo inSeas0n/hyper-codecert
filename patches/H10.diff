@@ -1,0 +1,24 @@
+--- a/src/proto/streams/recv.rs
++++ b/src/proto/streams/recv.rs
+@@ -934,20 +934,7 @@
+         // So, we have a separate limit for these.
+         //
+         // See https://github.com/hyperium/hyper/issues/2877
+-        if stream.is_pending_accept {
+-            if counts.can_inc_num_remote_reset_streams() {
+-                counts.inc_num_remote_reset_streams();
+-            } else {
+-                tracing::warn!(
+-                    "recv_reset; remotely-reset pending-accept streams reached limit ({:?})",
+-                    counts.max_remote_reset_streams(),
+-                );
+-                return Err(Error::library_go_away_data(
+-                    Reason::ENHANCE_YOUR_CALM,
+-                    "too_many_resets",
+-                ));
+-            }
+-        }
++        let _ = (stream.is_pending_accept, &counts);
+ 
+         // Notify the stream
+         stream.state.recv_reset(frame, stream.is_pending_send);

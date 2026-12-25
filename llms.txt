@@ -1,0 +1,17 @@
+# HyperCodeCert — Pure-Init Lean 4.37.0 & Safe Rust Verification of hyper v1.13.1, h2 v0.4.21 & http v1.6.0
+> Real-code formal verification and 12/12 historical CVE/GHSA BugInjection campaign targeting hyperium/hyper v1.13.1 (16ac4b5f42b0, MIT), hyperium/h2 v0.4.21 (d1a9b403a6fc, MIT), and hyperium/http v1.6.0 (91b02a18413b, MIT OR Apache-2.0), consuming verbatim ConstellationCore v1.5.0 (6 pillars: ByteSec, Protocol, MemLayout, WireJson, CertComb, PairwiseWitness; 36 refs).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Hyperium maintainers, Google/DeepMind/Alphabet, or Springer Nature.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 51 positive modules (50 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 119/119 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 136 project public theorems (114 `[]`, 22 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 254 canon = 390 public total
+- Palomar `lean/Challenge.lean`: 44 `example`s, 57 `#guard_msgs` pins (41 `[]`, 16 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live `#![forbid(unsafe_code)]` Rust parity (`hyper v1.13.1`, `h2 v0.4.21`, `http v1.6.0`): 156/156 vectors (95 accept / 61 reject, `r = 1.0`, `max_abs_drift = 0.0`, 0 `unsafe`, 12/12 direct public crate APIs, `PASS_EXACT_PARITY`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`)
+- `BugInjection/` & TempDir CVE-reintro: 12/12 disproved (`0 sorry`) & 12/12 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, `W3 r = 1.0`)
+- Anti-Goodhart Dual TCB (62 files): Tier-1 93 LOC (`1.2969% <= 5.00%` of 7,171 project LOC) + Tier-2 909 + Proofs 2,446 + Host 3,723 = 7,171; + 4,109 vendor excluded = 11,280 full (`0.8245%`)
+- Controls & exports: 12/12 lowercase `lean/neg/neg_01..12.lean` fail (`rc = 1`); 13/13 `trust_audit` self-tests; 22 pinned upstream files; 12 HF rows + 4 disjoint Harbor seeds (`S1`-`S4`, 13 symbols, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/HyperCodeCert/Spec/SecuritySpec.lean`: Palomar pins (44 examples, 57 pins) & 93-LOC Tier-1 spec (`H01`-`H12`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / direct-API harness audit
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & Hyperium disclosure policy

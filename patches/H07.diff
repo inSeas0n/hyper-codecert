@@ -1,0 +1,13 @@
+--- a/src/proto/streams/counts.rs
++++ b/src/proto/streams/counts.rs
+@@ -123,9 +123,7 @@
+                 .num_recv_empty_data_frames
+                 .checked_add(1)
+                 .ok_or(BudgetExhausted)?;
+-            if self.num_recv_empty_data_frames > MAX_RECV_EMPTY_DATA_FRAMES {
+-                return Err(BudgetExhausted);
+-            }
++            let _ = MAX_RECV_EMPTY_DATA_FRAMES;
+             Ok(())
+         } else if payload_len < DEFAULT_DATA_FRAME_OVERHEAD_THRESHOLD {
+             self.data_frame_budget

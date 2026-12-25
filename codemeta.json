@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "HyperCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for hyperium/hyper (v1.13.1), h2 (v0.4.21), and http (v1.6.0)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/hyper-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Rust",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Cargo Rust (#![forbid(unsafe_code)], direct hyper+h2+http crates) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "hyper",
+    "h2",
+    "http",
+    "HTTP/1.1",
+    "HTTP/2",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and #![forbid(unsafe_code)] Rust BugInjection suite for hyperium/hyper v1.13.1 (16ac4b5f42b0), hyperium/h2 v0.4.21 (d1a9b403a6fc), and hyperium/http v1.6.0 (91b02a18413b) consuming ConstellationCore v1.5.0 (ByteSec, Protocol, MemLayout, WireJson, CertComb, PairwiseWitness): 136 project-owned public theorems (114 zero-axiom, 22 [propext]) + 254 vendored canon = 390 total, 44 Challenge.lean examples / 57 axiom pins (5/5 Palomar kernels), 156/156 live parity vectors (r = 1.0, max_abs_drift = 0.0, 0 unsafe, 12/12 direct public crate APIs), 12/12 isolated TempDir CVE-reintro kills, 12/12 lowercase neg/ rejections, and 1.2969% Tier-1 Dual-TCB (93 / 7,171 project LOC; 11,280 full-repo LOC, 0.8245%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by the Hyperium maintainers or contributors, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

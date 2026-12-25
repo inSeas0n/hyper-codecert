@@ -1,0 +1,19 @@
+{
+  "agreement_rate": 1.0,
+  "checked_vectors": 156,
+  "forbid_unsafe_code": true,
+  "matched_vectors": 156,
+  "max_abs_drift": 0.0,
+  "mismatches": [],
+  "ok": true,
+  "pearson_r": 1.0,
+  "schema_version": "hyper-rust-parity-receipt-v1",
+  "total_vectors": 156,
+  "upstream_crates": {
+    "h2": "v0.4.21",
+    "http": "v1.6.0",
+    "hyper": "v1.13.1"
+  },
+  "verdict": "PASS_EXACT_PARITY",
+  "zero_day_embargo_triggered": false
+}
