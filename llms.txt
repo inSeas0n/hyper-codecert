@@ -1,6 +1,7 @@
 # HyperCodeCert — Pure-Init Lean 4.37.0 & Safe Rust Verification of hyper v1.13.1, h2 v0.4.21 & http v1.6.0
-> Real-code formal verification and 12/12 historical CVE/GHSA BugInjection campaign targeting hyperium/hyper v1.13.1 (16ac4b5f42b0, MIT), hyperium/h2 v0.4.21 (d1a9b403a6fc, MIT), and hyperium/http v1.6.0 (91b02a18413b, MIT OR Apache-2.0), consuming verbatim ConstellationCore v1.5.0 (6 pillars: ByteSec, Protocol, MemLayout, WireJson, CertComb, PairwiseWitness; 36 refs).
+> Real-code formal verification and 12/12 historical CVE/GHSA BugInjection campaign targeting hyperium/hyper v1.13.1, hyperium/h2 v0.4.21, and hyperium/http v1.6.0, consuming verbatim ConstellationCore v1.5.0 (6 pillars: ByteSec, Protocol, MemLayout, WireJson, CertComb, PairwiseWitness; 36 refs).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Hyperium maintainers, Google/DeepMind/Alphabet, or Springer Nature.
+> DOI: https://doi.org/10.5281/zenodo.25638132 (Concept 10.5281/zenodo.25638131)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 51 positive modules (50 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 119/119 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)

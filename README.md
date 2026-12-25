@@ -12,7 +12,7 @@
 
 # HyperCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Verification for `hyper` (`v1.13.1`), `h2` (`v0.4.21`) & `http` (`v1.6.0`)
 
-[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8)](lean/lean-toolchain)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638132.svg)](https://doi.org/10.5281/zenodo.25638132) [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8)](lean/lean-toolchain)
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-0D7A44)](comparator.json)
 [![Rust Parity](https://img.shields.io/badge/Safe%20Rust%20Parity-156%2F156%20(r%3D1.0)-7C3AED)](artifacts/rust_parity_receipt.json)
 [![CVE Reintro](https://img.shields.io/badge/TempDir%20CVE--Reintro-12%2F12%20Caught-0D7A44)](artifacts/rc_cve_reintro_receipt.json)
