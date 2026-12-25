@@ -16,7 +16,6 @@
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-0D7A44)](comparator.json)
 [![Rust Parity](https://img.shields.io/badge/Safe%20Rust%20Parity-156%2F156%20(r%3D1.0)-7C3AED)](artifacts/rust_parity_receipt.json)
 [![CVE Reintro](https://img.shields.io/badge/TempDir%20CVE--Reintro-12%2F12%20Caught-0D7A44)](artifacts/rc_cve_reintro_receipt.json)
-[![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-1.2969%25-C5221F)](docs/TRUSTED_BASE.md)
 [![License](https://img.shields.io/badge/License-MIT%20%7C%20CC0%20%7C%20CC--BY--4.0-465366)](LICENSE)
 
 Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`)
